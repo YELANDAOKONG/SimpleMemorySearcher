@@ -28,7 +28,7 @@ public static class Program
         }
 
         // Verify process exists
-        if (!File.Exists($"/proc/{pid}"))
+        if (!File.Exists($"/proc/{pid}/mem"))
         {
             AnsiConsole.MarkupLine($"[red]Process {pid} not found[/]");
             return;
