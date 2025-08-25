@@ -132,7 +132,7 @@ public class InteractiveShell
 
         table.AddRow("[cyan]search <type> <value>[/]", "Search for value", "search int32 1000");
         table.AddRow("[cyan]filter <type> <value>[/]", "Filter existing results", "filter int32 500");
-        table.AddRow("[cyan]list [count][/]", "Show search results", "list 10");
+        table.AddRow("[cyan]list [[count]][/]", "Show search results", "list 10");
         table.AddRow("[cyan]write <addr> <type> <value>[/]", "Write to memory", "write 0x1234 int32 42");
         table.AddRow("[cyan]pause[/]", "Pause target process", "pause");
         table.AddRow("[cyan]resume[/]", "Resume target process", "resume");
