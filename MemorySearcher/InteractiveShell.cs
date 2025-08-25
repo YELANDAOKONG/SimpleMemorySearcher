@@ -144,9 +144,9 @@ public class InteractiveShell
 
         table.AddRow("[cyan]search <type> <value>[/]", "Search for value", "search int32 1000");
         table.AddRow("[cyan]filter <type> <value>[/]", "Filter existing results", "filter int32 500");
-        table.AddRow("[cyan]list [count][/]", "Show cached search results", "list 10");
-        table.AddRow("[cyan]refresh [count][/]", "Show current values from memory", "refresh 10");
-        table.AddRow("[cyan]dump <addr> [size][/]", "Hex dump memory region", "dump 0x1234 256");
+        table.AddRow("[cyan]list [[count]][/]", "Show cached search results", "list 10");
+        table.AddRow("[cyan]refresh [[count]][/]", "Show current values from memory", "refresh 10");
+        table.AddRow("[cyan]dump <addr> [[size]][/]", "Hex dump memory region", "dump 0x1234 256");
         table.AddRow("[cyan]write <addr> <type> <value>[/]", "Write to memory", "write 0x1234 int32 42");
         table.AddRow("[cyan]pause[/]", "Pause target process", "pause");
         table.AddRow("[cyan]resume[/]", "Resume target process", "resume");
