@@ -177,6 +177,31 @@ public class MemorySearcher
 
         return DataTypeHelper.ReadValue(buffer, 0, dataType);
     }
+    
+    public List<SearchResult> ReadCurrentValues(List<long> addresses, DataType dataType)
+    {
+        var results = new List<SearchResult>();
+    
+        using var memory = OpenMemoryStream();
+        if (memory == null)
+            return results;
+
+        foreach (var address in addresses)
+        {
+            try
+            {
+                var currentValue = ReadValueAtAddress(memory, address, dataType);
+                results.Add(new SearchResult { Address = address, Value = currentValue });
+            }
+            catch
+            {
+                // Add entry with null value to indicate read failure
+                results.Add(new SearchResult { Address = address, Value = null });
+            }
+        }
+
+        return results;
+    }
 
     private static int GetSearchAlignment(DataType dataType)
     {
