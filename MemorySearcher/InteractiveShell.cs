@@ -530,8 +530,8 @@ public class InteractiveShell
                 $"[cyan]0x{region.StartAddress:X}[/]",
                 $"[cyan]0x{region.EndAddress:X}[/]",
                 sizeStr,
-                region.Permissions,
-                region.Path ?? ""
+                Markup.Escape(region.Permissions), // Escape permissions
+                Markup.Escape(region.Path ?? "")   // Escape path
             );
         }
 
