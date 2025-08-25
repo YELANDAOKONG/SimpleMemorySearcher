@@ -129,7 +129,7 @@ public class InteractiveShell
                 break;
 
             default:
-                AnsiConsole.MarkupLine($"[red]Unknown command: {command}[/]");
+                AnsiConsole.MarkupLine($"[red]Unknown command: {Markup.Escape(command)}[/]");
                 AnsiConsole.MarkupLine("Type [cyan]help[/] for available commands");
                 break;
         }
@@ -174,18 +174,18 @@ public class InteractiveShell
         var dataType = DataTypeHelper.ParseDataType(parts[1]);
         if (dataType == DataType.Unknown)
         {
-            AnsiConsole.MarkupLine($"[red]Unknown data type: {parts[1]}[/]");
+            AnsiConsole.MarkupLine($"[red]Unknown data type: {Markup.Escape(parts[1])}[/]");
             return;
         }
 
         var valueStr = string.Join(" ", parts.Skip(2));
         if (!DataTypeHelper.TryParseValue(dataType, valueStr, out var value))
         {
-            AnsiConsole.MarkupLine($"[red]Invalid value for type {dataType}: {valueStr}[/]");
+            AnsiConsole.MarkupLine($"[red]Invalid value for type {Markup.Escape(dataType.ToString())}: {Markup.Escape(valueStr)}[/]");
             return;
         }
 
-        AnsiConsole.MarkupLine($"[yellow]Searching for {dataType} value: {valueStr}[/]");
+        AnsiConsole.MarkupLine($"[yellow]Searching for {Markup.Escape(dataType.ToString())} value: {Markup.Escape(valueStr)}[/]");
 
         var results = AnsiConsole.Status()
             .Start("Searching memory...", ctx =>
@@ -224,18 +224,18 @@ public class InteractiveShell
         var dataType = DataTypeHelper.ParseDataType(parts[1]);
         if (dataType == DataType.Unknown)
         {
-            AnsiConsole.MarkupLine($"[red]Unknown data type: {parts[1]}[/]");
+            AnsiConsole.MarkupLine($"[red]Unknown data type: {Markup.Escape(parts[1])}[/]");
             return;
         }
 
         var valueStr = string.Join(" ", parts.Skip(2));
         if (!DataTypeHelper.TryParseValue(dataType, valueStr, out var value))
         {
-            AnsiConsole.MarkupLine($"[red]Invalid value for type {dataType}: {valueStr}[/]");
+            AnsiConsole.MarkupLine($"[red]Invalid value for type {Markup.Escape(dataType.ToString())}: {Markup.Escape(valueStr)}[/]");
             return;
         }
 
-        AnsiConsole.MarkupLine($"[yellow]Filtering results for {dataType} value: {valueStr}[/]");
+        AnsiConsole.MarkupLine($"[yellow]Filtering results for {Markup.Escape(dataType.ToString())} value: {Markup.Escape(valueStr)}[/]");
 
         var filtered = AnsiConsole.Status()
             .Start("Filtering results...", ctx =>
@@ -321,7 +321,7 @@ public class InteractiveShell
 
         if (!DataTypeHelper.TryParseAddress(parts[1], out long address))
         {
-            AnsiConsole.MarkupLine($"[red]Invalid address format: {parts[1]}[/]");
+            AnsiConsole.MarkupLine($"[red]Invalid address format: {Markup.Escape(parts[1])}[/]");
             return;
         }
 
@@ -355,29 +355,29 @@ public class InteractiveShell
 
         if (!DataTypeHelper.TryParseAddress(parts[1], out long address))
         {
-            AnsiConsole.MarkupLine($"[red]Invalid address format: {parts[1]}[/]");
+            AnsiConsole.MarkupLine($"[red]Invalid address format: {Markup.Escape(parts[1])}[/]");
             return;
         }
 
         var dataType = DataTypeHelper.ParseDataType(parts[2]);
         if (dataType == DataType.Unknown)
         {
-            AnsiConsole.MarkupLine($"[red]Unknown data type: {parts[2]}[/]");
+            AnsiConsole.MarkupLine($"[red]Unknown data type: {Markup.Escape(parts[2])}[/]");
             return;
         }
 
         var valueStr = string.Join(" ", parts.Skip(3));
         if (!DataTypeHelper.TryParseValue(dataType, valueStr, out var value))
         {
-            AnsiConsole.MarkupLine($"[red]Invalid value for type {dataType}: {valueStr}[/]");
+            AnsiConsole.MarkupLine($"[red]Invalid value for type {Markup.Escape(dataType.ToString())}: {Markup.Escape(valueStr)}[/]");
             return;
         }
 
-        if (AnsiConsole.Confirm($"Write {dataType} value {valueStr} to address 0x{address:X}?"))
+        if (AnsiConsole.Confirm($"Write {Markup.Escape(dataType.ToString())} value {Markup.Escape(valueStr)} to address 0x{address:X}?"))
         {
             if (_writer.WriteMemory(address, dataType, value))
             {
-                AnsiConsole.MarkupLine($"[green]Successfully wrote {valueStr} to 0x{address:X}[/]");
+                AnsiConsole.MarkupLine($"[green]Successfully wrote {Markup.Escape(valueStr)} to 0x{address:X}[/]");
             }
             else
             {
@@ -448,7 +448,7 @@ public class InteractiveShell
             var row = new List<string>
             {
                 $"[cyan]0x{result.Address:X16}[/]",
-                result.Value != null ? $"[white]{result.Value}[/]" : "[red]<unreadable>[/]",
+                result.Value != null ? $"[white]{Markup.Escape(result.Value.ToString() ?? "")}[/]" : "[red]<unreadable>[/]",
                 $"[yellow]{dataType}[/]"
             };
 
@@ -501,8 +501,8 @@ public class InteractiveShell
 
             table.AddRow(
                 $"[cyan]0x{address:X16}[/]",
-                $"[white]{hexPart.TrimEnd()}[/]",
-                $"[grey]{asciiPart}[/]"
+                $"[white]{Markup.Escape(hexPart.TrimEnd())}[/]",
+                $"[grey]{Markup.Escape(asciiPart)}[/]"
             );
         }
 
